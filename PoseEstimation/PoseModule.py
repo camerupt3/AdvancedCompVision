@@ -52,8 +52,10 @@ def main():
         success, img = cap.read()
         img = detector.findPose(img)
         lmlist = detector.findPosition(img, draw=False)
-        print(lmlist[14])                                           #to track the elbow (id = 14)
-        cv2.circle(img, (lmlist[14][1], lmlist[14][2]), 15, (0, 0, 255), cv2.FILLED)
+        if lmlist != 0:
+            print(lmlist[14])                                           #to track the elbow (id = 14)
+            cv2.circle(img, (lmlist[14][1], lmlist[14][2]), 15, (0, 0, 255), cv2.FILLED)
+
         cTime = time.time()
         fps = 1 / (cTime - pTime)
         pTime = cTime
