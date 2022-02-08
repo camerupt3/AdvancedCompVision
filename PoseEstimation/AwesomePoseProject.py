@@ -4,7 +4,7 @@ import PoseModule as pm
 
 #to show how to use the PoseModule in other projects
 
-cap = cv2.VideoCapture('PoseVideos/4.mp4')
+cap = cv2.VideoCapture('PoseVideos/8.mp4')
 pTime = 0
 detector = pm.poseDetector()
 while True:
