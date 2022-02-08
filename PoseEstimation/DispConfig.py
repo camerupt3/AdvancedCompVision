@@ -9,7 +9,7 @@ mpPose = mp.solutions.pose
 pose = mpPose.Pose()
 
 
-cap = cv2.VideoCapture('PoseVideos/7.mp4')  #input video
+cap = cv2.VideoCapture('PoseVideos/8.mp4')  #input video
 pTime = 0
 while True:
         success, img = cap.read()                             #this img is in BGR
