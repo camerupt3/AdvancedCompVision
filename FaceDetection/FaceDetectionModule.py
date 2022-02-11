@@ -31,12 +31,14 @@ class FaceDetector():
 
 
 def main():
-    cap = cv2.VideoCapture("FaceVids/c.mp4")
+    cap = cv2.VideoCapture("FaceVids/f.mp4")
     pTime = 0
     detector = FaceDetector()
     while True:
         success, img = cap.read()  # gives us the frames
         img, bboxs = detector.findFaces(img)
+        print(bboxs)
+        
         cTime = time.time()
         fps = 1 / (cTime - pTime)
         pTime = cTime
