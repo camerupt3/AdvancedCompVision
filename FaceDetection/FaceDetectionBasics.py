@@ -2,7 +2,7 @@ import cv2
 import mediapipe as mp
 import time
 
-cap = cv2.VideoCapture("FaceVids/b.mp4")
+cap = cv2.VideoCapture("FaceVids/g.mp4")
 pTime = 0
 
 mpFaceDetection = mp.solutions.face_detection   #use the face detection module
@@ -28,7 +28,7 @@ while True:
             bbox = int(bboxC.xmin * iw), int(bboxC.ymin * ih), \
                    int(bboxC.width * iw), int(bboxC.height * ih)
             cv2.rectangle(img, bbox, (255,0,255),2)                 #own way to draw (w/o points)
-            cv2.putText(img, f'{int(detection.score[0]*100)}%', (bbox[0], bbox[1]-20), cv2.FONT_HERSHEY_PLAIN, 3, (0, 255, 0), 2)    #get the 1st element
+            cv2.putText(img, f'{int(detection.score[0]*100)}%', (bbox[0], bbox[1]-20), cv2.FONT_HERSHEY_PLAIN, 2, (255, 0, 255), 2)    #get the 1st element
 
 
     cTime = time.time()
